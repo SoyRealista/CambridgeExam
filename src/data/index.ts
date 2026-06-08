@@ -3,8 +3,9 @@ import { a2 } from './a2'
 import { b1 } from './b1'
 import { b2 } from './b2'
 import { c1 } from './c1'
+import { c2 } from './c2'
 
-export const levels: LevelContent[] = [a2, b1, b2, c1]
+export const levels: LevelContent[] = [a2, b1, b2, c1, c2]
 
 export function getLevel(level: Level): LevelContent | undefined {
   return levels.find((l) => l.level === level)

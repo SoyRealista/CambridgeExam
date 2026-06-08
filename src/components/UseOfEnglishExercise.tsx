@@ -1,7 +1,6 @@
 import type { UseOfEnglishTask, MCQQuestion } from '../data/types'
 import { MCQBlock } from './MCQBlock'
 
-// Convert each gap item into an MCQ where the sentence shows the gap.
 function toQuestions(task: UseOfEnglishTask): MCQQuestion[] {
   return task.items.map((item, i) => ({
     id: `${task.id}-${i}`,
@@ -12,16 +11,20 @@ function toQuestions(task: UseOfEnglishTask): MCQQuestion[] {
   }))
 }
 
-export function UseOfEnglishExercise({ tasks }: { tasks: UseOfEnglishTask[] }) {
+interface Props {
+  task: UseOfEnglishTask
+  onComplete?: (scorePct: number) => void
+}
+
+export function UseOfEnglishExercise({ task, onComplete }: Props) {
   return (
-    <div className="exercise">
-      {tasks.map((task) => (
-        <section key={task.id} className="card task-card">
-          <h3>{task.title}</h3>
-          <p className="intro">{task.instructions}</p>
-          <MCQBlock questions={toQuestions(task)} />
-        </section>
-      ))}
-    </div>
+    <section className="card task-card">
+      <h3>{task.title}</h3>
+      <p className="intro">{task.instructions}</p>
+      <MCQBlock
+        questions={toQuestions(task)}
+        onFinished={(s, t) => onComplete?.(Math.round((s / t) * 100))}
+      />
+    </section>
   )
 }

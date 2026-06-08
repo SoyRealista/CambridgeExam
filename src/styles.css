@@ -220,6 +220,36 @@ button {
   font-size: 0.9rem;
 }
 
+/* ---------- dashboard ---------- */
+.dashboard {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.stat {
+  flex: 1;
+  min-width: 120px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-num {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
 /* ---------- level page ---------- */
 .level-header {
   display: flex;
@@ -282,6 +312,175 @@ button {
   padding: 3px 9px;
   border-radius: 20px;
   align-self: flex-start;
+}
+
+/* ---------- exam CTA ---------- */
+.exam-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(135deg, #1d3557, #2a5079);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 18px 0 8px;
+  box-shadow: var(--shadow);
+  transition: filter 0.12s ease;
+}
+.exam-cta:hover {
+  filter: brightness(1.1);
+}
+.exam-cta-icon {
+  font-size: 1.8rem;
+}
+.exam-cta strong {
+  display: block;
+  font-size: 1.05rem;
+}
+.exam-cta-sub {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.exam-cta-go {
+  margin-left: auto;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- exercise picker ---------- */
+.exercise-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pick-chip {
+  position: relative;
+  min-width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: all 0.1s ease;
+}
+.pick-chip:hover {
+  border-color: var(--blue);
+}
+.pick-chip.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.pick-chip.done {
+  border-color: var(--green);
+  color: var(--green);
+}
+.pick-chip.active.done {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.today-tag {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.7rem;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+.picker-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+/* ---------- exam mode ---------- */
+.exam-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  position: sticky;
+  top: 60px;
+  z-index: 5;
+  box-shadow: var(--shadow);
+}
+.exam-title {
+  font-weight: 700;
+  color: var(--navy);
+}
+.exam-timer {
+  margin-left: auto;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--navy);
+  background: #eef2f8;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.exam-timer.low {
+  color: #fff;
+  background: var(--red);
+  animation: blink 1s infinite;
+}
+.exam-timer.done {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.exam-progress {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+  text-align: center;
+}
+.exam-section {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 6px;
+  margin: 24px 0 14px;
+}
+.exam-section:first-child {
+  margin-top: 0;
+}
+.exam-result {
+  text-align: center;
+  border-top: 4px solid var(--green);
+}
+.big-score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.big-score span {
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+.score-pct {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+.exam-result-actions {
+  margin-top: 12px;
 }
 
 /* ---------- exercise ---------- */

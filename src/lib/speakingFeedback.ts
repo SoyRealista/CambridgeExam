@@ -24,7 +24,7 @@ const CONNECTIVES = [
 ]
 
 // Minimum words we'd hope for, by level, for a reasonably developed answer.
-const TARGET_WORDS: Record<Level, number> = { A2: 20, B1: 35, B2: 55, C1: 75 }
+const TARGET_WORDS: Record<Level, number> = { A2: 20, B1: 35, B2: 55, C1: 75, C2: 90 }
 
 function countOccurrences(haystack: string, needles: string[]): number {
   let n = 0

@@ -3,7 +3,12 @@ import type { ListeningTask } from '../data/types'
 import { MCQBlock } from './MCQBlock'
 import { speak, cancelSpeech, speechSupported } from '../lib/speech'
 
-function ListeningCard({ task }: { task: ListeningTask }) {
+interface Props {
+  task: ListeningTask
+  onComplete?: (scorePct: number) => void
+}
+
+export function ListeningExercise({ task, onComplete }: Props) {
   const [playing, setPlaying] = useState(false)
   const [plays, setPlays] = useState(0)
   const [showScript, setShowScript] = useState(false)
@@ -16,10 +21,7 @@ function ListeningCard({ task }: { task: ListeningTask }) {
     if (!supported) return
     setPlaying(true)
     setPlays((p) => p + 1)
-    speak(task.transcript, {
-      rate: slow ? 0.8 : 1,
-      onEnd: () => setPlaying(false),
-    })
+    speak(task.transcript, { rate: slow ? 0.8 : 1, onEnd: () => setPlaying(false) })
   }
 
   function stop() {
@@ -38,11 +40,7 @@ function ListeningCard({ task }: { task: ListeningTask }) {
             {playing ? '⏹ Stop' : plays === 0 ? '▶ Play audio' : '▶ Play again'}
           </button>
           <label className="slow-toggle">
-            <input
-              type="checkbox"
-              checked={slow}
-              onChange={(e) => setSlow(e.target.checked)}
-            />
+            <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />
             Slower speed
           </label>
           {plays > 0 && <span className="plays">Played {plays}×</span>}
@@ -53,22 +51,15 @@ function ListeningCard({ task }: { task: ListeningTask }) {
         </p>
       )}
 
-      <MCQBlock questions={task.questions} />
+      <MCQBlock
+        questions={task.questions}
+        onFinished={(s, t) => onComplete?.(Math.round((s / t) * 100))}
+      />
 
       <button className="link-btn" onClick={() => setShowScript((s) => !s)}>
         {showScript ? 'Hide transcript' : 'Show transcript'}
       </button>
       {showScript && <div className="passage transcript">{task.transcript}</div>}
     </section>
-  )
-}
-
-export function ListeningExercise({ tasks }: { tasks: ListeningTask[] }) {
-  return (
-    <div className="exercise">
-      {tasks.map((task) => (
-        <ListeningCard key={task.id} task={task} />
-      ))}
-    </div>
   )
 }

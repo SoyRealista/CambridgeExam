@@ -15,7 +15,13 @@ interface PromptState {
   score?: SpeakingScore
 }
 
-function SpeakingCard({ task, level }: { task: SpeakingTask; level: Level }) {
+interface Props {
+  task: SpeakingTask
+  level: Level
+  onComplete?: (scorePct: number) => void
+}
+
+export function SpeakingExercise({ task, level, onComplete }: Props) {
   const [idx, setIdx] = useState(0)
   const [recording, setRecording] = useState(false)
   const [liveText, setLiveText] = useState('')
@@ -25,6 +31,7 @@ function SpeakingCard({ task, level }: { task: SpeakingTask; level: Level }) {
   const recorderRef = useRef<Recorder | null>(null)
   const startTimeRef = useRef<number>(0)
   const elapsedRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const reportedRef = useRef(false)
   const [elapsed, setElapsed] = useState(0)
 
   const canRecord = recognitionSupported()
@@ -76,10 +83,12 @@ function SpeakingCard({ task, level }: { task: SpeakingTask; level: Level }) {
         setRecording(false)
         setLiveText((finalText) => {
           const transcript = finalText.trim()
-          const score = transcript
-            ? assessSpeaking(transcript, duration, level)
-            : undefined
+          const score = transcript ? assessSpeaking(transcript, duration, level) : undefined
           setStates((s) => ({ ...s, [idx]: { transcript, score } }))
+          if (score && !reportedRef.current) {
+            reportedRef.current = true
+            onComplete?.(Math.round((score.band / 5) * 100))
+          }
           return finalText
         })
       },
@@ -130,9 +139,9 @@ function SpeakingCard({ task, level }: { task: SpeakingTask; level: Level }) {
 
       {!canRecord ? (
         <p className="warn">
-          Voice recording isn’t supported in this browser. For the best speaking practice, open
-          this page in <strong>Google Chrome</strong>. You can still read the question aloud and
-          practise your answer.
+          Voice recording isn’t supported in this browser. For the best speaking practice, open this
+          page in <strong>Google Chrome</strong>. You can still read the question aloud and practise
+          your answer.
         </p>
       ) : (
         <div className="record-zone">
@@ -213,15 +222,5 @@ function SpeakingCard({ task, level }: { task: SpeakingTask; level: Level }) {
         </button>
       </div>
     </section>
-  )
-}
-
-export function SpeakingExercise({ tasks, level }: { tasks: SpeakingTask[]; level: Level }) {
-  return (
-    <div className="exercise">
-      {tasks.map((task) => (
-        <SpeakingCard key={task.id} task={task} level={level} />
-      ))}
-    </div>
   )
 }
